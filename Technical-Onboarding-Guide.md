@@ -76,28 +76,31 @@ These are lightweight scripts added to every page that send performance and visi
 
 ### 1.9 How These Components Talk to Each Other
 
-USER BROWSER
-    │
-    ▼
-NEXT.JS APP (Vercel)
-    ├── Frontend Pages   ──reads from──► PAYLOAD CMS ──queries──► VERCEL POSTGRES
-    │   (app/(frontend)/)                     │                         │
-    │                                         └──stores media to──► VERCEL BLOB
-    │
-    ├── API Routes (app/api/)
-    │   ├── /stripe/webhook ──on purchase──► PAYLOAD (write order) ──► POSTGRES
-    │   │                  ──on purchase──► RESEND (send TicketEmail)
-    │   ├── /subscribe     ──────────────► MAILERLITE (add subscriber)
-    │   └── /contact       ──────────────► RESEND (forward message)
-    │
-    └── Payload Admin (/admin)
-        └── On Event Save ──────────────► STRIPE (create/update Product + Payment Link)
+**1. Main Client Traffic**
+`USER BROWSER` ──► (Visits Site) ──► `NEXT.JS APP (Vercel)`
 
-STRIPE PAYMENT LINK (hosted by Stripe, not our site)
-    │
-    └── After payment ──POST──► /api/stripe/webhook (our server)
+**2. Content & Data Fetching (The Core)**
+`NEXT.JS APP` ──► `PAYLOAD CMS (Admin Panel Layer)`
+* `PAYLOAD CMS` ──► (Queries text, titles, orders) ──► `VERCEL POSTGRES DATABASE`
+* `PAYLOAD CMS` ──► (Fetches movie poster images) ──► `VERCEL BLOB STORAGE`
 
----
+
+
+**3. The Ticket Transaction Loop ($10 Ticket Flow)**
+* `USER` ──► (Clicks "Get Tickets" Button) ──► `STRIPE PAYMENT LINKS (Hosted Off-Site)`
+* `STRIPE` ──► (Processes $10 Charge Successfully) ──► (Triggers Asynchronous Event)
+* `STRIPE SERVER` ──► (Sends HTTP POST Webhook) ──► `/api/stripe/webhook (Our Next.js Server)`
+
+**4. The Post-Payment Webhook Cascade**
+Once the `/api/stripe/webhook` endpoint validates the secure signature, it handles three things simultaneously:
+* **Updates Inventory:** Pings `PAYLOAD CMS` ──► Increments `ticketsSold` on the `Events` database collection (e.g., *28 Days Later*, *Pulse*).
+* **Writes Order History:** Pings `PAYLOAD CMS` ──► Generates a brand new record inside the `Orders` database table.
+* **Dispatches Receipt:** Invokes `RESEND EMAIL API` ──► Compiles the `TicketEmail.tsx` file layout ──► Drives the email directly into the customer's inbox.
+
+**5. Secondary Automated API Pipelines**
+* **Newsletter Signups:** Homepage Form Submit ──► `/api/subscribe` Route ──► `MAILERLITE API` (Adds user to subscriber group).
+* **Contact Forms:** Customer Form Submit ──► `/api/contact` Route ──► `RESEND API` (Forwards message to info box).
+* **Event Creation Hooks:** Admin Saves New Event in `/admin` ──► `PAYLOAD CMS` Life Cycle Hook ──► `STRIPE API` (Instantly generates corresponding Stripe Product, Price ID, and custom Payment Link string).---
 
 ## SECTION 2: END-TO-END TICKET PURCHASE LIFECYCLE
 
