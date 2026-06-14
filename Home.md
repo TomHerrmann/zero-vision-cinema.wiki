@@ -8,13 +8,16 @@ Over the next 4 weeks, you will be acting as the essential bridge between our bu
 
 ## 🗺️ Your Training Roadmap
 
-To make your transition as smooth and practical as possible, your onboarding material is split into two foundational resources. We highly recommend keeping both open in side-by-side browser tabs when working through our project backlog.
+To make your transition as smooth and practical as possible, your onboarding material is split into two foundational resources. We highly recommend keeping both open in side-by-side browser tabs when working through our project backlog. Don't let anything scare you - just because this article says you should get a certificate, doesn't make it true. ZVC is run by two senior software engineers with ZERO computer science education. 
 
-### 📚 1. [The Technical Onboarding Guide](zvc-onboarding-guide)
+### 0. [What Is Technical Project Management? (With Skills and Salary)](https://www.indeed.com/career-advice/career-development/what-is-technical-project-management)
+Before starting, you should know what a Technical Project Manager does. This indeed article and the embedded video are a simple explanation of the what being. technical PM is all about. 
+
+### 1. [The Technical Onboarding Guide](zvc-onboarding-guide)
 This is your master project playbook. It explicitly details the system architecture of our single-codebase application, traces the step-by-step lifecycle of a $10 ticket sale, and breaks down the exact code geography (file paths and line boundaries) for your upcoming project backlog.
 * **Core Focus:** End-to-end data pipelines, engineering lifecycle hooks, and project pre-scoping code checks.
 
-### 📖 2. [The ZVC Casual Tech Dictionary](ZVC-Casual-Tech-Dictionary)
+### 2. [The ZVC Casual Tech Dictionary](ZVC-Casual-Tech-Dictionary)
 The software engineering world uses a lot of intimidating jargon. This dictionary translates complex engineering concepts (like *Webhooks*, *State*, *Schemas*, and *Client vs. Server*) into plain, friendly English using real-world ZVC movie screening data.
 * **Core Focus:** Demystifying code vocabulary using examples featuring screenings of *Wet Hot American Summer*, *28 Days Later*, and *Friday the 13th*.
 
